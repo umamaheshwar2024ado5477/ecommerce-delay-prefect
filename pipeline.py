@@ -343,7 +343,7 @@ def run_eda_and_feature_engineering(preprocessed_parquet_path: str) -> dict:
 # PREFECT FLOW (SECTIONS 1.2 -> 1.4)
 # =========================================================
 @flow(name="ecommerce-delivery-delay-pipeline", log_prints=True)
-def ecommerce_delivery_delay_pipeline():
+def ecommerce_delivery_pipeline():
     staged_path = ingest_kaggle_data()
     preprocessed_path = preprocess_data(staged_path)
     eda_results = run_eda_and_feature_engineering(preprocessed_path)
@@ -352,4 +352,4 @@ def ecommerce_delivery_delay_pipeline():
 
 
 if __name__ == "__main__":
-    ecommerce_delivery_delay_pipeline()
+    ecommerce_delivery_pipeline()
